@@ -15,7 +15,16 @@ const missing = required.filter((key) => !process.env[key]);
 if (missing.length) throw new Error(`Missing environment variables: ${missing.join(', ')}`);
 
 const app = express();
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  max: 10,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000,
+});
+
+pool.on('error', (error) => {
+  console.error('Neon se desconectó temporalmente:', error.message);
+});
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 const pendingSyncs = new Set();
 let syncTimer = null;
