@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Haz preguntas en tiempo real durante el evento." />
+    <title>CAMEBOL &mdash; Haz tu pregunta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="camebol.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand brand-lockup" href="#top" aria-label="CAMEBOL y Preguntas, inicio">
+          <span class="camebol-logo" aria-hidden="true">
+            <img src="camebol-mark.png" alt="" />
+          </span>
+          <span class="camebol-wordmark"><strong>CAMEBOL</strong><small>C&Aacute;MARA DE MUJERES<br />EMPRESARIAS DE BOLIVIA</small></span>
+          <span class="brand-divider"></span>
+          <span class="questions-wordmark">preguntas</span>
+        </a>
+        <div class="event-context">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Sesi&oacute;n en vivo</span>
+          <span class="context-divider"></span>
+          <span class="muted">Future of Work &middot; 2024</span>
+        </div>
+        <button class="icon-button" type="button" aria-label="Ayuda" title="Ayuda">?</button>
+      </header>
+
+      <main id="top">
+        <section class="hero-grid" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Participa en la conversaci&oacute;n</p>
+            <h1 id="page-title">Haz tu<br /><em>pregunta.</em></h1>
+            <p class="hero-subtitle">La inteligencia artificial agrupar&aacute; autom&aacute;ticamente las preguntas similares para ayudar al expositor a responder las m&aacute;s importantes.</p>
+            <div class="trust-note"><span class="sparkle">&#10022;</span><span>Tu pregunta puede abrir la siguiente gran conversaci&oacute;n.</span></div>
+          </div>
+
+          <div class="question-card" id="question-card">
+            <div class="card-topline"><span class="step-label">01 / Escribe</span><span class="char-count" id="char-count">0 / 100 caracteres</span></div>
+            <form id="question-form">
+              <label class="sr-only" for="question-input">Escribe aqu&iacute; tu pregunta</label>
+              <textarea id="question-input" maxlength="100" placeholder="Escribe aqu&iacute; tu pregunta..." autocomplete="off" aria-describedby="question-limit" required></textarea>
+              <span class="sr-only" id="question-limit">M&aacute;ximo 60 palabras y 100 caracteres.</span>
+              <div class="form-footer">
+                <span class="privacy-hint"><span class="lock-icon">&#8993;</span> An&oacute;nimo y seguro</span>
+                <button class="primary-button" type="submit">Enviar pregunta <span aria-hidden="true">&#8599;</span></button>
+              </div>
+            </form>
+            <div class="success-message" id="success-message" role="status" aria-live="polite" hidden>
+              <span class="success-icon">&#10003;</span>
+              <div><strong>Tu pregunta fue enviada correctamente.</strong><span id="match-copy">La IA la est&aacute; comparando con las preguntas del evento.</span></div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer"><span>Preguntas en vivo</span><span>&copy; 2024</span></footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
